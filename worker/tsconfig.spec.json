@@ -1,0 +1,10 @@
+{
+  // The Worker's tests run on Node (Vitest), and one of them opens a real
+  // SQLite through node:sqlite: they get Node's types on top of the Workers'.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": ["./**/*.ts", "../src/data/tools.ts", "../src/i18n/routes.ts"],
+  "exclude": []
+}
