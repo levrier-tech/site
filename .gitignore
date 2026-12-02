@@ -1,0 +1,39 @@
+# VS Code local history (not for version control)
+.history
+# macOS
+.DS_Store
+
+# Build
+/dist
+.astro
+
+# Development
+node_modules
+.pnpm-store
+.env
+*.local
+
+# Cache
+.cache
+.mf
+.rollup.cache
+
+# Cloudflare Workers
+.wrangler
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

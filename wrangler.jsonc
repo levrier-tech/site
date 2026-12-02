@@ -1,0 +1,56 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker's name on Cloudflare: changing it here alone would deploy a new,
+  // empty Worker. Rename the Worker on Cloudflare first (its custom domains
+  // follow), then here. Deployed by .github/workflows/deploy.yml; levrier.tech
+  // and www.levrier.tech are custom domains attached to it.
+  "name": "levrier-site",
+  // Only the custom domains serve the site.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Worker Previews (`wrangler preview`, run for each pull request by
+  // .github/workflows/preview.yml) are served at <name>.preview.levrier.tech:
+  // the custom domain preview.levrier.tech is attached to this Worker for
+  // Previews only. Not the apex: its wildcard would catch every other
+  // subdomain of the zone. Previews take no setting from production, so they
+  // have no database: worker/api.ts answers their forms without storing
+  // anything.
+  "previews": {},
+  "compatibility_date": "2026-11-01",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Every request goes through worker/index.ts: it adds the security
+    // headers, redirects www to the apex and answers /api/*. Without this,
+    // Cloudflare would serve matched files directly, without headers.
+    "run_worker_first": true,
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+  },
+  // The waiting list and the votes. No database_id: Wrangler finds the
+  // database by name, and creates it on the first deploy. Its tables come
+  // from migrations/, applied by the deploy workflow.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "levrier-site",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // At most 10 form submissions a minute from one address.
+  "ratelimits": [
+    {
+      "name": "SUBMISSIONS",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true,
+    },
+  },
+}
