@@ -1,0 +1,173 @@
+/*
+ * The colours of Lévrier: night blue, fawn and cyan, on paper by day and on
+ * night blue by night. The two themes are tuned separately, not derived from
+ * one another.
+ *
+ * Contrast is part of the contract, and src/styles/tokens.spec.ts holds every
+ * line of it: text colours reach 7:1 (WCAG AAA) on each background, frames
+ * and drawing colours 3:1. Change a value here and that test tells you what
+ * it broke.
+ *
+ * The night theme is written twice, for visitors whose system asks for it and
+ * for those who chose it with the switch (data-theme, set by public/theme.js).
+ * The same test checks that the two copies are identical.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds, from the page to what sits on it. */
+  --bg: #f6f3ec;
+  --surface: #fcfbf7;
+  --raised: #ffffff;
+  --tint: #ece7dc;
+
+  /* Text. */
+  --ink: #0b2238;
+  --body: #253b52;
+  --muted: #364a5f;
+  --accent-text: #7a3604;
+  /* The accent for large titles only: brighter, and 4.5:1 is AAA there. */
+  --accent-display: #a84e0c;
+  --tech-text: #0a4a5e;
+  --ok: #17512f;
+  --danger: #8a1c1c;
+
+  /* Drawing: strokes, marks, the logo. */
+  --accent: #c2621a;
+  --tech: #1b7c96;
+  --frame: #6f7f8e;
+  --line: #d9d5cb;
+  --grid: #e9e5dc;
+
+  /* Filled areas that carry text. */
+  --accent-fill: #efa05c;
+  --on-accent: #0b2238;
+  --cta-bg: #0b2238;
+  --cta-ink: #f6f3ec;
+  --cta-hover: #17385a;
+
+  --logo-body: #0e2a47;
+  --logo-accent: #d9772a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #07141f;
+    --surface: #0b1e2e;
+    --raised: #11293d;
+    --tint: #050f18;
+
+    --ink: #f4f1ea;
+    --body: #cfdae3;
+    --muted: #a9bdcc;
+    --accent-text: #f2a766;
+    --accent-display: #f2a766;
+    --tech-text: #7fd6e8;
+    --ok: #7fdca6;
+    --danger: #ffb3a8;
+
+    --accent: #f2a766;
+    --tech: #7fd6e8;
+    --frame: #5e86a6;
+    --line: #1f3b53;
+    --grid: #0d2233;
+
+    --accent-fill: #f2a766;
+    --on-accent: #07141f;
+    --cta-bg: #f2a766;
+    --cta-ink: #07141f;
+    --cta-hover: #f7bd8a;
+
+    --logo-body: #e6eef3;
+    --logo-accent: #f0a462;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #07141f;
+  --surface: #0b1e2e;
+  --raised: #11293d;
+  --tint: #050f18;
+
+  --ink: #f4f1ea;
+  --body: #cfdae3;
+  --muted: #a9bdcc;
+  --accent-text: #f2a766;
+  --accent-display: #f2a766;
+  --tech-text: #7fd6e8;
+  --ok: #7fdca6;
+  --danger: #ffb3a8;
+
+  --accent: #f2a766;
+  --tech: #7fd6e8;
+  --frame: #5e86a6;
+  --line: #1f3b53;
+  --grid: #0d2233;
+
+  --accent-fill: #f2a766;
+  --on-accent: #07141f;
+  --cta-bg: #f2a766;
+  --cta-ink: #07141f;
+  --cta-hover: #f7bd8a;
+
+  --logo-body: #e6eef3;
+  --logo-accent: #f0a462;
+}
+
+:root {
+  --font-display:
+    "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-text:
+    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --page: 70rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+}
+
+/*
+ * A night-blue band, the same in both themes: by day it stands out against
+ * the paper, by night it sits one step above the page. Everything inside it
+ * reads the tokens below, so buttons and fields need no second style.
+ */
+.band {
+  color-scheme: dark;
+
+  --bg: #0b2238;
+  --surface: #0e2740;
+  --raised: #112c44;
+  --tint: #0b2238;
+
+  --ink: #f6f3ec;
+  --body: #d3dde6;
+  --muted: #b9c9d6;
+  --accent-text: #f2a766;
+  --accent-display: #f2a766;
+  --tech-text: #8adbec;
+  --ok: #8ae0ae;
+  --danger: #ffb8ae;
+
+  --accent: #f2a766;
+  --tech: #7fd6e8;
+  --frame: #7da3c2;
+  --line: #274766;
+  --grid: #0e2740;
+
+  --accent-fill: #f2a766;
+  --on-accent: #07141f;
+  --cta-bg: #f2a766;
+  --cta-ink: #07141f;
+  --cta-hover: #f7bd8a;
+
+  --logo-body: #e6eef3;
+  --logo-accent: #f0a462;
+
+  background: var(--bg);
+  color: var(--body);
+}
