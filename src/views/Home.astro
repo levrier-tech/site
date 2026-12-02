@@ -1,0 +1,257 @@
+---
+import Icon from "~/components/Icon.astro";
+import Orbit from "~/components/Orbit.astro";
+import SectionHead from "~/components/SectionHead.astro";
+import ToolCard from "~/components/ToolCard.astro";
+import { LAUNCH_TOOLS } from "~/data/tools";
+import { dictionary, route, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).home;
+---
+
+<section class="hero paper">
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <p class="status">
+        <span class="status__dot" aria-hidden="true"></span>
+        {t.status}
+      </p>
+      <h1>
+        {t.title[0]} <span class="hero__accent">{t.title[1]}</span>
+      </h1>
+      <p class="lead">{t.lead}</p>
+      <div class="hero__actions">
+        <a class="button" href="#launch">
+          {t.primary}
+          <Icon name="arrow" class="icon--arrow" />
+        </a>
+        <a class="button button--quiet" href={route(locale, "tools")}>
+          {t.secondary}
+        </a>
+      </div>
+    </div>
+    <div class="hero__figure">
+      <Orbit locale={locale} />
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="usages-title">
+  <div class="wrap">
+    <SectionHead
+      no="01"
+      label={t.usages.label}
+      title={t.usages.title}
+      id="usages-title"
+    />
+    <ol class="points grid-3">
+      {t.usages.items.map((item) => (
+        <li class="point">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="tools-title">
+  <div class="wrap">
+    <SectionHead
+      no="02"
+      label={t.tools.label}
+      title={t.tools.title}
+      lead={t.tools.lead}
+      id="tools-title"
+    />
+    <div class="grid-2">
+      {LAUNCH_TOOLS.map((tool, index) => (
+        <ToolCard tool={tool} no={index + 1} locale={locale} />
+      ))}
+    </div>
+    <p class="hero__next">
+      <span>{t.tools.next}</span>
+      <a class="more" href={route(locale, "tools") + "#vote"}>
+        {t.tools.link}
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="facts-title">
+  <div class="wrap">
+    <SectionHead
+      no="03"
+      label={t.facts.label}
+      title={t.facts.title}
+      id="facts-title"
+    />
+    <ul class="grid-3">
+      {t.facts.items.map((item) => (
+        <li class="fact">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="facts__more">
+      <a class="more" href={route(locale, "pricing")}>
+        {t.facts.link}
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: 3rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .hero__text {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .hero__accent {
+    color: var(--accent-display);
+    white-space: nowrap;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero__figure {
+    display: grid;
+    justify-items: center;
+  }
+
+  @media (min-width: 62rem) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+  }
+
+  /* "In the making": a small plate with a live dot. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--frame);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .status__dot {
+    width: 0.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: status-blink 2.4s ease-in-out infinite;
+  }
+
+  @keyframes status-blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  /* Three statements side by side, each under a ruled line that starts in
+     the accent colour. */
+  .point,
+  .fact {
+    position: relative;
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--frame);
+  }
+
+  .point::before,
+  .fact::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 2.5rem;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .points {
+    counter-reset: point;
+  }
+
+  .point::after {
+    position: absolute;
+    top: 1.625rem;
+    right: 0;
+    color: var(--muted);
+    content: "0" counter(point);
+    counter-increment: point;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+  }
+
+  .point h3 {
+    padding-right: 2.5rem;
+  }
+
+  .fact h3 {
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    letter-spacing: -0.03em;
+  }
+
+  .hero__next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .hero__next .more {
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  .facts__more {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+</style>

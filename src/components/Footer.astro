@@ -1,0 +1,189 @@
+---
+// The foot of every page: where to go next, the other languages, and the
+// licence of the site itself.
+import Logo from "~/components/Logo.astro";
+import {
+  LANGUAGE_NAMES,
+  alternates,
+  dictionary,
+  route,
+  type Locale,
+  type PageId,
+} from "~/i18n";
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+}
+
+const { locale, page } = Astro.props;
+const t = dictionary(locale);
+const LINKS = [
+  "home",
+  "how",
+  "tools",
+  "pricing",
+  "selfhost",
+] as const satisfies readonly PageId[];
+const SOURCE = "https://github.com/levrier-tech/site";
+---
+
+<footer class="footer" aria-label={t.footer.label}>
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <Logo class="footer__logo" />
+      <p class="footer__name">{t.meta.name}</p>
+      <p class="footer__tagline">{t.meta.tagline}</p>
+    </div>
+
+    <nav class="footer__column" aria-label={t.footer.pages}>
+      <p class="label">{t.footer.pages}</p>
+      <ul>
+        {LINKS.map((id) => (
+          <li>
+            <a
+              href={route(locale, id)}
+              aria-current={id === page ? "page" : undefined}
+            >
+              {t.nav[id]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer__column">
+      <p class="label">{t.footer.languages}</p>
+      <ul>
+        {alternates(page).map((other) => (
+          <li>
+            <a
+              href={other.path}
+              lang={other.locale}
+              hreflang={other.locale}
+              aria-current={other.locale === locale ? "true" : undefined}
+            >
+              {LANGUAGE_NAMES[other.locale]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__column">
+      <p class="label">{t.footer.project}</p>
+      <ul>
+        <li>
+          <a href={SOURCE} rel="noopener">
+            {t.footer.source}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__rule">
+    <div class="wrap footer__base">
+      <p>{t.footer.licence}</p>
+      <p class="footer__mark" aria-hidden="true">
+        levrier.tech
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    font-size: 0.9688rem;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: minmax(16rem, 2fr) repeat(3, minmax(9rem, 1fr));
+    gap: 2.5rem 2rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .footer__brand {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    max-width: 18rem;
+  }
+
+  .footer__brand :global(.footer__logo) {
+    width: 5.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__name {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .footer__tagline {
+    color: var(--muted);
+  }
+
+  .footer__column {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .footer__column .label {
+    color: var(--muted);
+  }
+
+  .footer__column a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--body);
+    text-decoration: none;
+  }
+
+  .footer__column a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .footer__column a[aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .footer__rule {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .footer__mark {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 47.99rem) {
+    .footer__inner {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+// The frame of every page: the document head, the header, the waiting-list
+// band and the footer.
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+import "@fontsource/ibm-plex-sans/latin-ext-500.css";
+import "@fontsource/ibm-plex-sans/latin-ext-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "~/styles/tokens.css";
+import "~/styles/global.css";
+// The two fonts of the first screen, fetched before the styles ask for them.
+import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import textFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import Footer from "~/components/Footer.astro";
+import Header from "~/components/Header.astro";
+import Waitlist from "~/components/Waitlist.astro";
+import {
+  DEFAULT_LOCALE,
+  alternates,
+  dictionary,
+  route,
+  type Locale,
+  type PageId,
+} from "~/i18n";
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+  /** False for the pages a search engine has no use for. */
+  index?: boolean;
+  /** False where the page already ends on its own form. */
+  waitlist?: boolean;
+}
+
+const { locale, page, index = true, waitlist = true } = Astro.props;
+const t = dictionary(locale);
+const meta = t.pages[page];
+const title = page === "home" ? meta.title : `${meta.title} · ${t.meta.name}`;
+const site = Astro.site ?? new URL("https://levrier.tech");
+const canonical = new URL(route(locale, page), site).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={meta.description} />
+    {!index && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {index &&
+      alternates(page).map((other) => (
+        <link
+          rel="alternate"
+          hreflang={other.locale}
+          href={new URL(other.path, site).href}
+        />
+      ))}
+    {index && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(route(DEFAULT_LOCALE, page), site).href}
+      />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === "fr" ? "fr_FR" : "en_GB"} />
+    <meta property="og:image" content={new URL("/og.png", site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="theme-color"
+      content="#f6f3ec"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#07141f"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href={displayFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={textFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      {t.nav.skip}
+    </a>
+    <Header locale={locale} page={page} />
+    <main id="content">
+      <slot />
+    </main>
+    {waitlist && <Waitlist locale={locale} />}
+    <Footer locale={locale} page={page} />
+    <script>
+      import "~/scripts/site";
+    </script>
+  </body>
+</html>

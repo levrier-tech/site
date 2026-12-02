@@ -1,0 +1,69 @@
+---
+import Icon from "~/components/Icon.astro";
+import SectionHead from "~/components/SectionHead.astro";
+import { dictionary, route, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).selfhost;
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="points-title">
+  <div class="wrap">
+    <SectionHead
+      no="01"
+      label={t.points.label}
+      title={t.points.title}
+      id="points-title"
+    />
+    <ul class="grid-3">
+      {t.points.items.map((item) => (
+        <li class="card stack">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="honest-title">
+  <div class="wrap honest">
+    <p class="label">{t.honest.label}</p>
+    <h2 id="honest-title">{t.honest.title}</h2>
+    <p class="lead">{t.honest.text}</p>
+    <p>
+      <a class="more" href={route(locale, "pricing")}>
+        {t.honest.link}
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
+    <p class="note honest__guide">{t.guide}</p>
+  </div>
+</section>
+
+<style>
+  .honest {
+    display: grid;
+    gap: 1rem;
+    max-width: calc(46rem + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .honest__guide {
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--frame);
+  }
+</style>

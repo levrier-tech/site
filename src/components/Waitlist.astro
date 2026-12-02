@@ -1,0 +1,86 @@
+---
+// The band that closes every page: leave an address, be told when Lévrier
+// opens. The header's button leads here (#launch).
+//
+// The form posts to /api/waitlist by itself; with JavaScript,
+// src/scripts/site.ts sends it and shows the answer in place.
+import Icon from "~/components/Icon.astro";
+import { dictionary, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale);
+---
+
+<section class="band waitlist" id="launch" aria-labelledby="launch-title">
+  <div class="wrap waitlist__inner">
+    <div class="stack">
+      <p class="label">{t.waitlist.label}</p>
+      <h2 id="launch-title">{t.waitlist.title}</h2>
+      <p class="lead">{t.waitlist.text}</p>
+    </div>
+
+    <form
+      class="waitlist__form"
+      method="post"
+      action="/api/waitlist"
+      data-form="waitlist"
+      data-success={t.waitlist.success}
+      data-preview={t.form.preview}
+      data-sending={t.form.sending}
+      data-errors={JSON.stringify(t.form.errors)}
+    >
+      <input type="hidden" name="locale" value={locale} />
+      <div class="trap" aria-hidden="true">
+        <label>
+          Website{" "}
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <div class="field">
+        <label class="field__label" for="launch-email">
+          {t.waitlist.email}
+        </label>
+        <div class="field__row">
+          <input
+            class="input"
+            id="launch-email"
+            type="email"
+            name="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            placeholder={t.waitlist.placeholder}
+          />
+          <button class="button" type="submit">
+            {t.waitlist.submit}
+            <Icon name="arrow" class="icon--arrow" />
+          </button>
+        </div>
+      </div>
+      <p class="form-status" role="status" data-status hidden></p>
+      <p class="note">{t.waitlist.note}</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .waitlist {
+    padding-block: var(--section);
+  }
+
+  .waitlist__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    align-items: end;
+  }
+
+  .waitlist__form {
+    display: grid;
+    gap: 0.875rem;
+  }
+</style>
