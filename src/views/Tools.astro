@@ -1,0 +1,334 @@
+---
+// The two tools that open with the service, and the vote on what comes next.
+//
+// The vote is a plain form: fifty checkboxes and an e-mail field, posted to
+// /api/votes. src/scripts/votes.ts adds the comfort: the running count, the
+// stop at three, the number of votes of each idea.
+import Icon from "~/components/Icon.astro";
+import SectionHead from "~/components/SectionHead.astro";
+import ToolCard from "~/components/ToolCard.astro";
+import { CATEGORIES, IDEAS, LAUNCH_TOOLS, MAX_VOTES } from "~/data/tools";
+import { dictionary, fill, localized, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const all = dictionary(locale);
+const t = all.tools;
+const groups = CATEGORIES.map((category) => ({
+  category,
+  ideas: IDEAS.filter((idea) => idea.category === category.id),
+}));
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="launch-tools-title">
+  <div class="wrap">
+    <SectionHead
+      no="01"
+      label={t.launch.label}
+      title={t.launch.title}
+      id="launch-tools-title"
+    />
+    <div class="grid-2">
+      {LAUNCH_TOOLS.map((tool, index) => (
+        <ToolCard tool={tool} no={index + 1} locale={locale} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="vote" aria-labelledby="vote-title">
+  <div class="wrap">
+    <SectionHead
+      no="02"
+      label={t.vote.label}
+      title={t.vote.title}
+      lead={t.vote.lead}
+      id="vote-title"
+    />
+    <p class="note vote__caveat">{t.vote.caveat}</p>
+
+    <form
+      class="vote"
+      method="post"
+      action="/api/votes"
+      data-form="votes"
+      data-max={MAX_VOTES}
+      data-counter-text={t.vote.counter}
+      data-empty={t.vote.empty}
+      data-votes-one={t.vote.votesOne}
+      data-votes-other={t.vote.votesOther}
+      data-success={t.vote.success}
+      data-preview={all.form.preview}
+      data-sending={all.form.sending}
+      data-errors={JSON.stringify(all.form.errors)}
+    >
+      <input type="hidden" name="locale" value={locale} />
+      <div class="trap" aria-hidden="true">
+        <label>
+          Website{" "}
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      {groups.map(({ category, ideas }) => (
+        <fieldset class="vote__group">
+          <legend class="label">{localized(category.name, locale)}</legend>
+          <ul class="vote__list">
+            {ideas.map((idea) => (
+              <li>
+                <label class="idea">
+                  <input
+                    class="idea__input"
+                    type="checkbox"
+                    name="tool"
+                    value={idea.id}
+                  />
+                  <span class="idea__box" aria-hidden="true">
+                    <Icon name="check" size={16} />
+                  </span>
+                  <span class="idea__text">
+                    <strong class="idea__name">
+                      {localized(idea.name, locale)}
+                    </strong>
+                    <span>{localized(idea.text, locale)}</span>
+                  </span>
+                  <span class="idea__count" data-count={idea.id} hidden />
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      ))}
+
+      <div class="band ballot">
+        <p class="ballot__count">
+          <span class="label">{t.vote.ballot}</span>
+          <strong data-counter>
+            {fill(t.vote.counter, { n: 0, max: MAX_VOTES })}
+          </strong>
+        </p>
+        <div class="field ballot__field">
+          <label class="field__label" for="vote-email">
+            {t.vote.email}
+          </label>
+          <div class="field__row">
+            <input
+              class="input"
+              id="vote-email"
+              type="email"
+              name="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              placeholder={t.vote.placeholder}
+            />
+            <button class="button" type="submit">
+              {t.vote.submit}
+              <Icon name="arrow" class="icon--arrow" />
+            </button>
+          </div>
+        </div>
+        <p class="note ballot__full" data-full hidden>
+          {t.vote.full}
+        </p>
+        <p
+          class="form-status ballot__status"
+          role="status"
+          data-status
+          hidden
+        ></p>
+      </div>
+      <p class="note">{t.vote.note}</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .vote__caveat {
+    margin-top: calc(-1 * clamp(1.5rem, 3vw, 2.5rem));
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .vote {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .vote__group legend {
+    display: block;
+    width: 100%;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--frame);
+  }
+
+  .vote__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  /* One idea: the whole row is the checkbox. */
+  .idea {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: start;
+    height: 100%;
+    padding: 1rem 0.5rem 1rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+
+  .idea__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .idea__box {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    aspect-ratio: 1;
+    margin-top: 0.1rem;
+    border: 1.5px solid var(--frame);
+    background: var(--raised);
+    color: transparent;
+    transition:
+      background-color 0.12s,
+      border-color 0.12s;
+  }
+
+  .idea:hover .idea__box {
+    border-color: var(--ink);
+  }
+
+  .idea__input:focus-visible + .idea__box {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .idea__input:checked + .idea__box {
+    border-color: var(--accent-fill);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+
+  .idea__text {
+    display: grid;
+    gap: 0.125rem;
+    font-size: 0.9688rem;
+    line-height: 1.45;
+  }
+
+  .idea__name {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .idea__count {
+    padding-top: 0.2rem;
+    color: var(--tech-text);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* With every vote cast, the ideas left unticked step back. */
+  .idea:has(.idea__input:disabled) {
+    cursor: default;
+  }
+
+  .idea:has(.idea__input:disabled) .idea__box {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  /* The ballot follows the reader down the list. */
+  .ballot {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+    padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+    border-top: 3px solid var(--accent);
+  }
+
+  .ballot__count {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .ballot__count strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* The running count needs the script. */
+  :global(html:not(.js)) .ballot__count strong {
+    display: none;
+  }
+
+  .ballot__full,
+  .ballot__status {
+    grid-column: 1 / -1;
+  }
+
+  form[data-sent] .ballot {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 40rem) {
+    .ballot {
+      grid-template-columns: 1fr;
+      padding-block: 1rem;
+    }
+
+    .ballot__count {
+      grid-template-columns: auto auto;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .ballot__count strong {
+      font-size: 1.25rem;
+    }
+
+    .ballot .field__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>
+
+<script>
+  import "~/scripts/votes";
+</script>

@@ -1,0 +1,261 @@
+---
+// The drawing that explains Lévrier at a glance: you at the centre, one
+// circle per life around you, none touching another, and one account around
+// them all. Each life holds its own apps.
+//
+// Built with HTML and CSS rather than as one SVG, so the words stay real
+// text at a readable size whatever the width.
+import Icon from "~/components/Icon.astro";
+import { dictionary, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).figure;
+---
+
+<figure class="orbit-figure">
+  <div class="orbit" role="img" aria-label={t.description}>
+    <div class="orbit__account" aria-hidden="true"></div>
+    <div class="orbit__ticks" aria-hidden="true"></div>
+    <svg
+      class="orbit__links"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M50 50L50 22M50 50L74.25 64M50 50L25.75 64"></path>
+    </svg>
+    <span class="orbit__tag" aria-hidden="true">
+      {t.account}
+    </span>
+    {t.identities.map((name, index) => (
+      <div class={`orbit__id orbit__id--${index + 1}`} aria-hidden="true">
+        <span class="orbit__ref">ID-0{index + 1}</span>
+        <strong class="orbit__name">{name}</strong>
+        <span class="orbit__apps">
+          <Icon name="browser" size={18} />
+          <Icon name="podcast" size={18} />
+        </span>
+      </div>
+    ))}
+    <div class="orbit__self" aria-hidden="true">
+      <span class="orbit__pulse"></span>
+      <span class="orbit__pulse orbit__pulse--late"></span>
+      <span class="orbit__you">{t.self}</span>
+    </div>
+  </div>
+  <figcaption class="orbit-figure__caption">{t.caption}</figcaption>
+</figure>
+
+<style>
+  .orbit-figure {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .orbit-figure__caption {
+    max-width: 22em;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .orbit {
+    position: relative;
+    width: min(100%, 30rem);
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+
+  /* The account: a dashed ring around everything. */
+  .orbit__account {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--frame);
+    border-radius: 50%;
+  }
+
+  /* A dial of fine marks just inside it, as on a measuring instrument. */
+  .orbit__ticks {
+    position: absolute;
+    inset: 2.5%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      var(--frame) 0deg 0.4deg,
+      transparent 0.4deg 6deg
+    );
+    mask-image: radial-gradient(
+      closest-side,
+      transparent calc(100% - 0.4rem),
+      #000 calc(100% - 0.4rem)
+    );
+    opacity: 0.7;
+    animation: orbit-turn 240s linear infinite;
+  }
+
+  .orbit__links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .orbit__links path {
+    fill: none;
+    stroke: var(--frame);
+    stroke-dasharray: 3 4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The name of the outer ring, set on the ring itself. */
+  .orbit__tag {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    padding: 0 0.75em;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: clamp(0.625rem, 2.6cqi, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, 50%);
+  }
+
+  /* One life. The three are placed so that they never touch. */
+  .orbit__id {
+    position: absolute;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.35em;
+    width: 34%;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--ring);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ring-text);
+    font-size: clamp(0.8125rem, 3.6cqi, 1.0625rem);
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit__id--1 {
+    top: 22%;
+    left: 50%;
+    --ring: var(--accent);
+    --ring-text: var(--accent-text);
+  }
+
+  .orbit__id--2 {
+    top: 64%;
+    left: 74.25%;
+    --ring: var(--tech);
+    --ring-text: var(--tech-text);
+  }
+
+  .orbit__id--3 {
+    top: 64%;
+    left: 25.75%;
+    --ring: var(--frame);
+    --ring-text: var(--muted);
+  }
+
+  .orbit__ref {
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  .orbit__name {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.1em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .orbit__apps {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.15em;
+  }
+
+  /* You: the one point every circle is tied to. */
+  .orbit__self {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 13%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit__you {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(0.6875rem, 3cqi, 0.875rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .orbit__pulse {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    animation: orbit-pulse 4.8s ease-out infinite;
+  }
+
+  .orbit__pulse--late {
+    animation-delay: 2.4s;
+  }
+
+  @keyframes orbit-pulse {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes orbit-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit__ticks,
+    .orbit__pulse {
+      animation: none;
+    }
+
+    .orbit__pulse {
+      opacity: 0;
+    }
+  }
+</style>

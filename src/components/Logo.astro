@@ -1,0 +1,57 @@
+---
+// The mark, drawn once per page as a symbol (`define`), then stamped wherever
+// it is needed. Its two colours come from the theme (--logo-body and
+// --logo-accent), so one drawing serves the light and the dark pages.
+import { LOGO_ACCENT, LOGO_BODY, LOGO_VIEWBOX } from "~/data/logo";
+
+interface Props {
+  /** True on the first use in the page: it carries the drawing itself. */
+  define?: boolean;
+  class?: string;
+}
+
+const { define = false, class: className } = Astro.props;
+---
+
+{define && (
+  <svg
+    class="logo-sprite"
+    width="0"
+    height="0"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <symbol id="levrier-mark" viewBox={LOGO_VIEWBOX}>
+      <path class="logo__body" fill-rule="evenodd" d={LOGO_BODY} />
+      <path class="logo__accent" fill-rule="evenodd" d={LOGO_ACCENT} />
+    </symbol>
+  </svg>
+)}
+<svg
+  class:list={["logo", className]}
+  viewBox="0 0 372 214"
+  aria-hidden="true"
+  focusable="false"
+>
+  <use href="#levrier-mark"></use>
+</svg>
+
+<style is:global>
+  .logo-sprite {
+    position: absolute;
+  }
+
+  .logo {
+    display: block;
+    /* The drawing is 372 by 214. */
+    aspect-ratio: 372 / 214;
+  }
+
+  .logo__body {
+    fill: var(--logo-body);
+  }
+
+  .logo__accent {
+    fill: var(--logo-accent);
+  }
+</style>

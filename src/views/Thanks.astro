@@ -1,0 +1,37 @@
+---
+// Where a form posted without JavaScript lands (see worker/api.ts).
+import Icon from "~/components/Icon.astro";
+import { dictionary, route, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).thanks;
+---
+
+<section class="page-head paper thanks">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.text}</p>
+    <p>
+      <a class="button button--quiet" href={route(locale, "home")}>
+        {t.back}
+        <Icon name="arrow" class="icon--arrow" />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .thanks {
+    border-bottom: 0;
+  }
+
+  .thanks :global(.page-head__inner) {
+    min-height: 60vh;
+    align-content: center;
+  }
+</style>

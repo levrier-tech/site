@@ -1,0 +1,76 @@
+---
+// Served by Cloudflare for any unknown address, whatever the language of the
+// page that was asked for: so it speaks both.
+import "~/styles/tokens.css";
+import "~/styles/global.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import Logo from "~/components/Logo.astro";
+import { route } from "~/i18n";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page introuvable · Lévrier</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme.js"></script>
+  </head>
+  <body>
+    <main class="lost paper">
+      <div class="wrap lost__inner">
+        <Logo define class="lost__logo" />
+        <p class="label">404</p>
+        <h1>Cette page n’existe pas.</h1>
+        <p>
+          <a class="button" href={route("fr", "home")}>
+            Revenir à l’accueil
+          </a>
+        </p>
+        <div class="lost__other" lang="en">
+          <p class="lead">This page does not exist.</p>
+          <p>
+            <a class="more" href={route("en", "home")}>
+              Back to the home page
+            </a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .lost__inner {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    justify-items: start;
+    min-height: 100vh;
+    padding-block: 4rem;
+  }
+
+  .lost__inner :global(.lost__logo) {
+    width: 8rem;
+    margin-bottom: 1rem;
+  }
+
+  .lost__other {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--frame);
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+import Icon from "~/components/Icon.astro";
+import Orbit from "~/components/Orbit.astro";
+import SectionHead from "~/components/SectionHead.astro";
+import { dictionary, route, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).how;
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="apart-title">
+  <div class="wrap apart">
+    <Orbit locale={locale} />
+    <div>
+      <SectionHead
+        no="01"
+        label={t.apart.label}
+        title={t.apart.title}
+        id="apart-title"
+      />
+      <ul class="apart__items">
+        {t.apart.items.map((item) => (
+          <li class="stack">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="steps-title">
+  <div class="wrap">
+    <SectionHead
+      no="02"
+      label={t.steps.label}
+      title={t.steps.title}
+      id="steps-title"
+    />
+    <ol class="steps">
+      {t.steps.items.map((item, index) => (
+        <li class="step">
+          <span class="step__no" aria-hidden="true">
+            {index + 1}
+          </span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="card card--marked next">
+      <div class="stack">
+        <h2 id="next-title">{t.next.title}</h2>
+        <p class="lead">{t.next.text}</p>
+      </div>
+      <a class="button" href={route(locale, "tools")}>
+        {t.next.link}
+        <Icon name="arrow" class="icon--arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .apart {
+    display: grid;
+    gap: 3rem clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 62rem) {
+    .apart {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+
+  .apart__items {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .apart__items li {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* Three numbered circles, tied by a dashed line when they sit in a row. */
+  .steps {
+    display: grid;
+    gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
+  }
+
+  .step__no {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    margin-bottom: 0.75rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 56rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 1.75rem;
+      right: calc(-1 * clamp(1.5rem, 3vw, 2.5rem));
+      left: 3.5rem;
+      border-top: 1px dashed var(--frame);
+    }
+  }
+
+  .next {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1.5rem 3rem;
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .next .button {
+    justify-self: start;
+  }
+
+  @media (min-width: 48rem) {
+    .next .button {
+      justify-self: end;
+    }
+  }
+</style>

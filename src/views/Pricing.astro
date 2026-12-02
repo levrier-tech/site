@@ -1,0 +1,127 @@
+---
+import Icon from "~/components/Icon.astro";
+import { dictionary, route, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).pricing;
+const plans = [
+  { plan: t.hosted, href: "#launch", main: true },
+  { plan: t.self, href: route(locale, "selfhost"), main: false },
+];
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid-2">
+    {plans.map(({ plan, href, main }) => (
+      <article
+        class:list={["card", "plan", { "card--marked plan--main": main }]}
+      >
+        <h2 class="label plan__name">{plan.name}</h2>
+        <p class="plan__price">
+          <strong>{plan.price}</strong>
+          <span>{plan.per}</span>
+        </p>
+        <p class="plan__text">{plan.text}</p>
+        <ul class="checks">
+          {plan.includes.map((line) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <a
+          class:list={["button", "plan__cta", { "button--quiet": !main }]}
+          href={href}
+        >
+          {plan.cta}
+          <Icon name="arrow" class="icon--arrow" />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="why-title">
+  <div class="wrap why">
+    <p class="label">{t.why.label}</p>
+    <h2 id="why-title">{t.why.title}</h2>
+    <p class="lead">{t.why.text}</p>
+  </div>
+</section>
+
+<style>
+  .plan {
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .plan--main {
+    border-color: var(--frame);
+    background: var(--raised);
+  }
+
+  .plan__name {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .plan__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+  }
+
+  .plan__price strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2.6rem + 4vw, 5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .plan__price span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  .plan__text {
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .plan .checks {
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .plan__cta {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .why {
+    display: grid;
+    gap: 1rem;
+    max-width: calc(46rem + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+</style>

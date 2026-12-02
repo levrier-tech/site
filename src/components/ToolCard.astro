@@ -1,0 +1,79 @@
+---
+// One of the tools that open with the service.
+import Icon from "~/components/Icon.astro";
+import type { LaunchTool } from "~/data/tools";
+import { dictionary, localized, type Locale } from "~/i18n";
+
+interface Props {
+  tool: LaunchTool;
+  no: number;
+  locale: Locale;
+}
+
+const { tool, no, locale } = Astro.props;
+const t = dictionary(locale).tools.launch;
+const ICON = { browser: "browser", podcasts: "podcast" } as const;
+const icon = ICON[tool.id as keyof typeof ICON] ?? "browser";
+---
+
+<article class="card card--marked tool">
+  <div class="tool__top">
+    <span class="tool__icon">
+      <Icon name={icon} size={28} />
+    </span>
+    <p class="label">{String(no).padStart(2, "0")}</p>
+  </div>
+  <h3>{localized(tool.name, locale)}</h3>
+  <p>{localized(tool.text, locale)}</p>
+  <p class="tool__apps">
+    <span class="tool__for">{t.worksWith}</span>
+    {tool.apps.map((app) => (
+      <span class="chip">{app}</span>
+    ))}
+  </p>
+</article>
+
+<style>
+  .tool__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .tool__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent-text);
+  }
+
+  .tool h3 {
+    font-size: 1.75rem;
+  }
+
+  .tool__apps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .tool__for {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .chip {
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--frame);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+</style>
