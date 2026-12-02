@@ -1,0 +1,10 @@
+.vscode/settings.json
+.github
+.history
+.astro
+dist
+node_modules
+.pnpm-store
+.wrangler
+pnpm-lock.yaml
+public

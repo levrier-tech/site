@@ -1,0 +1,12 @@
+allowBuilds:
+  # Optional native file watcher: its build script is not needed.
+  "@parcel/watcher": false
+  esbuild: true
+  sharp: true
+  workerd: true
+
+overrides:
+  # wrangler's local server (miniflare) pins a ws with a known denial of
+  # service (GHSA-37g9-w4hg-h9qr). Only used on a developer's machine; remove
+  # once wrangler depends on ws >= 8.23.0 itself.
+  ws: ">=8.23.0"

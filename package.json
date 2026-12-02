@@ -1,0 +1,39 @@
+{
+  "name": "@levrier-tech/site",
+  "description": "Lévrier — public website",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@11.29.0",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build && node scripts/check-dist.mjs",
+    "build.server": "pnpm run build",
+    "preview": "wrangler dev --ip 0.0.0.0",
+    "deploy": "wrangler deploy",
+    "typecheck": "astro check && tsc --noEmit -p worker && tsc --noEmit -p worker/tsconfig.spec.json",
+    "lint": "oxlint src worker scripts",
+    "test": "vitest run",
+    "fmt": "prettier --write .",
+    "fmt.check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.4",
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/ibm-plex-sans": "^5.2.0",
+    "@types/node": "^24.19.4",
+    "astro": "^7.4.10",
+    "oxlint": "^1.93.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.160.0"
+  }
+}
