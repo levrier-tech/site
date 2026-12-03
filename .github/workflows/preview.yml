@@ -27,10 +27,13 @@ concurrency:
 jobs:
   preview:
     name: Publish the Preview
-    # Pull requests from forks get no Cloudflare credentials.
+    # Pull requests from forks get no Cloudflare credentials, and neither do
+    # Dependabot's: a dependency update runs code nobody has read yet, and the
+    # token can change every Worker of the account.
     if: >-
       github.event.action != 'closed' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -90,7 +93,8 @@ jobs:
     name: Delete the Preview
     if: >-
       github.event.action == 'closed' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
