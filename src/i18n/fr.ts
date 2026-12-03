@@ -40,7 +40,7 @@ export const fr = {
     guides: {
       title: "Guides",
       description:
-        "Le côté technique de Lévrier : l’installer sur sa propre machine, étape par étape.",
+        "Les guides techniques de Lévrier, pour celles et ceux qui sont à l’aise avec un terminal.",
     },
     thanks: {
       title: "Merci",
@@ -283,7 +283,10 @@ export const fr = {
   guides: {
     label: "Guides",
     title: "Le côté technique.",
-    lead: "Installer Lévrier sur sa propre machine, étape par étape. Ces pages s’adressent à celles et ceux qui sont à l’aise avec un terminal.",
+    lead: "Ces pages s’adressent à celles et ceux qui sont à l’aise avec un terminal. Elles s’ajoutent une à une, à mesure que Lévrier se construit.",
+    sections: {
+      selfhost: "Héberger chez soi",
+    },
     stage: {
       preview: "En cours d’écriture",
       stable: "Complet",

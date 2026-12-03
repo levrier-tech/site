@@ -38,7 +38,7 @@ export const en: Dictionary = {
     guides: {
       title: "Guides",
       description:
-        "The technical side of Lévrier: installing it on your own machine, step by step.",
+        "The technical guides of Lévrier, for people who are comfortable with a terminal.",
     },
     thanks: {
       title: "Thank you",
@@ -278,7 +278,10 @@ export const en: Dictionary = {
   guides: {
     label: "Guides",
     title: "The technical side.",
-    lead: "Installing Lévrier on your own machine, step by step. These pages are for people who are comfortable with a terminal.",
+    lead: "These pages are for people who are comfortable with a terminal. They are added one by one, as Lévrier is built.",
+    sections: {
+      selfhost: "Self-hosting",
+    },
     stage: {
       preview: "Being written",
       stable: "Complete",

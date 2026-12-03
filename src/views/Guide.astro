@@ -1,7 +1,9 @@
 ---
-// One guide: a plain reading column, the steps listed beside it, and code
-// that can be copied. Its text is a Markdown file of src/content/guides.
+// One guide: the menu of the guides, a plain reading column, the parts of
+// the page listed beside it, and code that can be copied. Its text is a
+// Markdown file of src/content/guides.
 import { render } from "astro:content";
+import GuidesNav from "~/components/GuidesNav.astro";
 import "~/styles/prose.css";
 import { dictionary, fill, route, type Locale } from "~/i18n";
 import type { Guide } from "~/lib/guides";
@@ -39,32 +41,36 @@ const SOURCE = "https://github.com/levrier-tech/site/blob/main/";
     </div>
   </header>
 
-  <div class="wrap guide__body">
-    <nav class="guide__steps" aria-labelledby="steps-title">
-      <p class="label" id="steps-title">
-        {t.onThisPage}
-      </p>
-      <ol>
-        {steps.map((step) => (
-          <li>
-            <a href={`#${step.slug}`}>{step.text}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+  <div class="wrap docs">
+    <GuidesNav locale={locale} current={guide} />
 
-    <div class="guide__text">
-      <div class="prose" data-copy={t.copy} data-copied={t.copied}>
-        <Content />
+    <div class="docs__main guide__body">
+      <nav class="guide__steps" aria-labelledby="steps-title">
+        <p class="label" id="steps-title">
+          {t.onThisPage}
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li>
+              <a href={`#${step.slug}`}>{step.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="guide__text">
+        <div class="prose" data-copy={t.copy} data-copied={t.copied}>
+          <Content />
+        </div>
+        <p class="guide__foot note">
+          <a href={route(locale, "guides")}>{t.all}</a>
+          {guide.filePath && (
+            <a href={`${SOURCE}${guide.filePath}`} rel="noopener">
+              {t.edit}
+            </a>
+          )}
+        </p>
       </div>
-      <p class="guide__foot note">
-        <a href={route(locale, "guides")}>{t.all}</a>
-        {guide.filePath && (
-          <a href={`${SOURCE}${guide.filePath}`} rel="noopener">
-            {t.edit}
-          </a>
-        )}
-      </p>
     </div>
   </div>
 </article>
@@ -114,7 +120,6 @@ const SOURCE = "https://github.com/levrier-tech/site/blob/main/";
   .guide__body {
     display: grid;
     gap: 2.5rem;
-    padding-block: clamp(2.5rem, 5vw, 4rem) var(--section);
   }
 
   .guide__text {
@@ -179,23 +184,27 @@ const SOURCE = "https://github.com/levrier-tech/site/blob/main/";
     min-height: 2.75rem;
   }
 
-  @media (min-width: 62rem) {
+  /* Wide enough for three columns: menu, text, parts of the page. */
+  @media (min-width: 80rem) {
     .guide__body {
-      grid-template-columns: minmax(0, 44rem) minmax(0, 17rem);
+      grid-template-columns: minmax(0, 44rem) minmax(0, 14rem);
       justify-content: space-between;
-      gap: 4rem;
+      gap: 3rem;
     }
 
     .guide__text {
       grid-area: 1 / 1;
     }
 
-    /* The steps stay in sight while the text scrolls. */
+    /* They stay in sight while the text scrolls. */
     .guide__steps {
       position: sticky;
       top: 6.5rem;
       grid-area: 1 / 2;
       align-self: start;
+      padding: 0 0 0 1.25rem;
+      border-width: 0 0 0 1px;
+      background: none;
     }
   }
 </style>
