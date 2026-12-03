@@ -1,5 +1,5 @@
 ---
-// The top bar: the mark, the four pages, the language and theme switches, and
+// The top bar: the mark, the pages, the language and theme switches, and
 // the one action the site asks for before launch.
 //
 // On a narrow screen the links fold behind the "Menu" button
@@ -9,9 +9,9 @@ import Icon from "~/components/Icon.astro";
 import Logo from "~/components/Logo.astro";
 import {
   LANGUAGE_NAMES,
-  alternates,
   dictionary,
   route,
+  type Alternate,
   type Locale,
   type PageId,
 } from "~/i18n";
@@ -19,18 +19,25 @@ import {
 interface Props {
   locale: Locale;
   page: PageId;
+  /** This page in every language. */
+  paths: Alternate[];
+  /** True when the page sits below `page`: a guide, below the guides. */
+  below?: boolean;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, paths, below = false } = Astro.props;
 const t = dictionary(locale);
 const LINKS = [
   "how",
   "tools",
   "pricing",
   "selfhost",
+  "guides",
 ] as const satisfies readonly PageId[];
 // The "thank you" page sits outside the menu: its header leads home.
-const others = alternates(page).filter((other) => other.locale !== locale);
+const others = paths.filter((other) => other.locale !== locale);
+// Below a page of the menu, that entry is where you are, not what you read.
+const current = below ? "true" : "page";
 ---
 
 <header class="header" data-header>
@@ -64,7 +71,7 @@ const others = alternates(page).filter((other) => other.locale !== locale);
               <a
                 class="header__link"
                 href={route(locale, id)}
-                aria-current={id === page ? "page" : undefined}
+                aria-current={id === page ? current : undefined}
               >
                 {t.nav[id]}
               </a>
@@ -166,7 +173,7 @@ const others = alternates(page).filter((other) => other.locale !== locale);
   }
 
   .header__link:hover,
-  .header__link[aria-current="page"] {
+  .header__link[aria-current] {
     color: var(--ink);
   }
 
@@ -185,7 +192,7 @@ const others = alternates(page).filter((other) => other.locale !== locale);
   }
 
   .header__link:hover::after,
-  .header__link[aria-current="page"]::after {
+  .header__link[aria-current]::after {
     transform: scaleX(1);
   }
 
@@ -272,7 +279,7 @@ const others = alternates(page).filter((other) => other.locale !== locale);
       display: none;
     }
 
-    .header__link[aria-current="page"] {
+    .header__link[aria-current] {
       color: var(--accent-text);
     }
 

@@ -22,7 +22,7 @@ import {
   DEFAULT_LOCALE,
   alternates,
   dictionary,
-  route,
+  type Alternate,
   type Locale,
   type PageId,
 } from "~/i18n";
@@ -30,18 +30,27 @@ import {
 interface Props {
   locale: Locale;
   page: PageId;
+  /**
+   * For a page that sits below `page`, such as a guide: its own title and
+   * description, and its address in every language it is written in.
+   */
+  own?: { title: string; description: string; paths: Alternate[] };
   /** False for the pages a search engine has no use for. */
   index?: boolean;
   /** False where the page already ends on its own form. */
   waitlist?: boolean;
 }
 
-const { locale, page, index = true, waitlist = true } = Astro.props;
+const { locale, page, own, index = true, waitlist = true } = Astro.props;
 const t = dictionary(locale);
-const meta = t.pages[page];
+const meta = own ?? t.pages[page];
 const title = page === "home" ? meta.title : `${meta.title} · ${t.meta.name}`;
 const site = Astro.site ?? new URL("https://levrier.tech");
-const canonical = new URL(route(locale, page), site).href;
+const paths = own?.paths ?? alternates(page);
+const pathIn = (wanted: Locale) =>
+  paths.find((other) => other.locale === wanted)?.path;
+const canonical = new URL(pathIn(locale) ?? "/", site).href;
+const fallback = pathIn(DEFAULT_LOCALE);
 ---
 
 <!doctype html>
@@ -54,18 +63,18 @@ const canonical = new URL(route(locale, page), site).href;
     {!index && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {index &&
-      alternates(page).map((other) => (
+      paths.map((other) => (
         <link
           rel="alternate"
           hreflang={other.locale}
           href={new URL(other.path, site).href}
         />
       ))}
-    {index && (
+    {index && fallback && (
       <link
         rel="alternate"
         hreflang="x-default"
-        href={new URL(route(DEFAULT_LOCALE, page), site).href}
+        href={new URL(fallback, site).href}
       />
     )}
 
@@ -112,12 +121,12 @@ const canonical = new URL(route(locale, page), site).href;
     <a class="skip" href="#content">
       {t.nav.skip}
     </a>
-    <Header locale={locale} page={page} />
+    <Header locale={locale} page={page} paths={paths} below={!!own} />
     <main id="content">
       <slot />
     </main>
     {waitlist && <Waitlist locale={locale} />}
-    <Footer locale={locale} page={page} />
+    <Footer locale={locale} page={page} paths={paths} below={!!own} />
     <script>
       import "~/scripts/site";
     </script>

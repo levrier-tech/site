@@ -53,7 +53,21 @@ export function fill(
   );
 }
 
+/**
+ * An address as the catch-all page takes it: "/en/pricing/" is the path
+ * "en/pricing", and the home page has none.
+ */
+export function pathParam(path: string): string | undefined {
+  return path.replace(/^\/|\/$/g, "") || undefined;
+}
+
+/** One page in one language. */
+export interface Alternate {
+  locale: Locale;
+  path: string;
+}
+
 /** The same page in every language, for the switch and for search engines. */
-export function alternates(page: PageId): { locale: Locale; path: string }[] {
+export function alternates(page: PageId): Alternate[] {
   return LOCALES.map((locale) => ({ locale, path: ROUTES[locale][page] }));
 }

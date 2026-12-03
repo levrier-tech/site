@@ -14,7 +14,7 @@ export const LOCALES: readonly Locale[] = ["fr", "en"];
 export const DEFAULT_LOCALE: Locale = "fr";
 
 export type PageId =
-  "home" | "how" | "tools" | "pricing" | "selfhost" | "thanks";
+  "home" | "how" | "tools" | "pricing" | "selfhost" | "guides" | "thanks";
 
 export const PAGE_IDS: readonly PageId[] = [
   "home",
@@ -22,6 +22,7 @@ export const PAGE_IDS: readonly PageId[] = [
   "tools",
   "pricing",
   "selfhost",
+  "guides",
   "thanks",
 ];
 
@@ -32,6 +33,8 @@ export const ROUTES: Record<Locale, Record<PageId, string>> = {
     tools: "/outils/",
     pricing: "/tarif/",
     selfhost: "/auto-hebergement/",
+    // Each guide lives under this address: see src/lib/guides.ts.
+    guides: "/guides/",
     thanks: "/merci/",
   },
   en: {
@@ -40,6 +43,7 @@ export const ROUTES: Record<Locale, Record<PageId, string>> = {
     tools: "/en/tools/",
     pricing: "/en/pricing/",
     selfhost: "/en/self-hosting/",
+    guides: "/en/guides/",
     thanks: "/en/thanks/",
   },
 };

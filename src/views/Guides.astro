@@ -1,0 +1,59 @@
+---
+// The list of guides: where the technical side of the site starts.
+import Icon from "~/components/Icon.astro";
+import { dictionary, type Locale } from "~/i18n";
+import { guidePath, guidesIn } from "~/lib/guides";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).guides;
+const guides = await guidesIn(locale);
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section" aria-label={t.all}>
+  <div class="wrap">
+    <ul class="grid-2">
+      {guides.map((guide, index) => (
+        <li class="card card--marked">
+          <p class="label">
+            <span class="label__no">{String(index + 1).padStart(2, "0")}</span>
+            {t.stage[guide.data.stage]}
+          </p>
+          <h2 class="guide-card__title" id={`guide-${index}`}>
+            {guide.data.title}
+          </h2>
+          <p>{guide.data.description}</p>
+          <p>
+            <a
+              class="more"
+              href={guidePath(guide)}
+              aria-describedby={`guide-${index}`}
+            >
+              {t.read}
+              <Icon name="arrow" size={18} />
+            </a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .guide-card__title {
+    font-size: 1.625rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+</style>
