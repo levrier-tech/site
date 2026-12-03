@@ -2,6 +2,7 @@
 import Icon from "~/components/Icon.astro";
 import SectionHead from "~/components/SectionHead.astro";
 import { dictionary, route, type Locale } from "~/i18n";
+import { guideLink } from "~/lib/guides";
 
 interface Props {
   locale: Locale;
@@ -9,6 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = dictionary(locale).selfhost;
+const guide = await guideLink(locale, "install");
 ---
 
 <section class="page-head paper">
@@ -49,7 +51,10 @@ const t = dictionary(locale).selfhost;
         <Icon name="arrow" size={18} />
       </a>
     </p>
-    <p class="note honest__guide">{t.guide}</p>
+    <p class="note honest__guide">
+      {t.guide.text}
+      <a href={guide}>{t.guide.link}</a>
+    </p>
   </div>
 </section>
 

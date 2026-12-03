@@ -35,6 +35,11 @@ export const en: Dictionary = {
       description:
         "Lévrier is free software: you can host it yourself, at no cost.",
     },
+    guides: {
+      title: "Guides",
+      description:
+        "The technical side of Lévrier: installing it on your own machine, step by step.",
+    },
     thanks: {
       title: "Thank you",
       description: "Your request has arrived.",
@@ -48,6 +53,7 @@ export const en: Dictionary = {
     tools: "Tools",
     pricing: "Pricing",
     selfhost: "At home",
+    guides: "Guides",
     cta: "Notify me",
     menu: "Menu",
     skip: "Skip to content",
@@ -263,7 +269,27 @@ export const en: Dictionary = {
       link: "See the pricing",
     },
 
-    guide: "The installation guide will be published at launch.",
+    guide: {
+      text: "The installation guide is written as the installer grows.",
+      link: "Read the guide",
+    },
+  },
+
+  guides: {
+    label: "Guides",
+    title: "The technical side.",
+    lead: "Installing Lévrier on your own machine, step by step. These pages are for people who are comfortable with a terminal.",
+    stage: {
+      preview: "Being written",
+      stable: "Complete",
+    },
+    updated: "Updated on {date}",
+    read: "Read the guide",
+    all: "All guides",
+    onThisPage: "On this page",
+    edit: "Fix this page on GitHub",
+    copy: "Copy",
+    copied: "Copied",
   },
 
   waitlist: {

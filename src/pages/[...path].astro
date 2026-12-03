@@ -1,8 +1,25 @@
 ---
 // Every page of the site, in every language: one route per entry of
-// src/i18n/routes.ts. The content of each page is a view of src/views/.
+// src/i18n/routes.ts, and one per guide of src/content/guides. The content of
+// each page is a view of src/views/.
+import { getCollection } from "astro:content";
 import Base from "~/layouts/Base.astro";
-import { LOCALES, PAGE_IDS, ROUTES, type Locale, type PageId } from "~/i18n";
+import {
+  LOCALES,
+  PAGE_IDS,
+  ROUTES,
+  pathParam,
+  type Locale,
+  type PageId,
+} from "~/i18n";
+import {
+  guidePath,
+  localeOf,
+  translationsOf,
+  type Guide as GuideEntry,
+} from "~/lib/guides";
+import Guide from "~/views/Guide.astro";
+import Guides from "~/views/Guides.astro";
 import Home from "~/views/Home.astro";
 import How from "~/views/How.astro";
 import Pricing from "~/views/Pricing.astro";
@@ -10,38 +27,48 @@ import SelfHost from "~/views/SelfHost.astro";
 import Thanks from "~/views/Thanks.astro";
 import Tools from "~/views/Tools.astro";
 
-export function getStaticPaths() {
-  return LOCALES.flatMap((locale) =>
+export async function getStaticPaths() {
+  const pages = LOCALES.flatMap((locale) =>
     PAGE_IDS.map((page) => ({
-      // "/en/pricing/" is the path "en/pricing"; the home page has none.
-      params: {
-        path: ROUTES[locale][page].replace(/^\/|\/$/g, "") || undefined,
-      },
-      props: { locale, page },
+      params: { path: pathParam(ROUTES[locale][page]) },
+      props: { locale, page } as Props,
     })),
   );
+  const guides = (await getCollection("guides")).map((guide) => ({
+    params: { path: pathParam(guidePath(guide)) },
+    props: { locale: localeOf(guide), page: "guides", guide } as Props,
+  }));
+  return [...pages, ...guides];
 }
 
 interface Props {
   locale: Locale;
   page: PageId;
+  /** The guide to show, on the pages below the list of guides. */
+  guide?: GuideEntry;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, guide } = Astro.props;
 const VIEWS = {
   home: Home,
   how: How,
   tools: Tools,
   pricing: Pricing,
   selfhost: SelfHost,
+  guides: Guides,
   thanks: Thanks,
 };
 const View = VIEWS[page];
 // The "thank you" page is an answer, not a destination; and whoever reads it
 // has just left their address.
 const answer = page === "thanks";
+const own = guide && {
+  title: guide.data.title,
+  description: guide.data.description,
+  paths: await translationsOf(guide),
+};
 ---
 
-<Base locale={locale} page={page} index={!answer} waitlist={!answer}>
-  <View locale={locale} />
+<Base locale={locale} page={page} own={own} index={!answer} waitlist={!answer}>
+  {guide ? <Guide locale={locale} guide={guide} /> : <View locale={locale} />}
 </Base>

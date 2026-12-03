@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { satteri } from "@astrojs/markdown-satteri";
+import { codePanelsPlugin, frenchSpacesPlugin } from "./src/lib/markdown";
 
 // Fully static site. The Worker in worker/index.ts serves dist/ and sends a
 // Content-Security-Policy that allows no inline script and no inline style:
@@ -20,6 +22,15 @@ export default defineConfig({
     build: {
       assetsInlineLimit: 0,
     },
+  },
+  markdown: {
+    // The highlighter colours code with style attributes, which the
+    // Content-Security-Policy refuses.
+    syntaxHighlight: false,
+    processor: satteri({
+      mdastPlugins: [frenchSpacesPlugin],
+      hastPlugins: [codePanelsPlugin],
+    }),
   },
   integrations: [
     sitemap({

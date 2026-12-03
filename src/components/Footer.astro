@@ -4,9 +4,9 @@
 import Logo from "~/components/Logo.astro";
 import {
   LANGUAGE_NAMES,
-  alternates,
   dictionary,
   route,
+  type Alternate,
   type Locale,
   type PageId,
 } from "~/i18n";
@@ -14,9 +14,13 @@ import {
 interface Props {
   locale: Locale;
   page: PageId;
+  /** This page in every language. */
+  paths: Alternate[];
+  /** True when the page sits below `page`: a guide, below the guides. */
+  below?: boolean;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, paths, below = false } = Astro.props;
 const t = dictionary(locale);
 const LINKS = [
   "home",
@@ -24,7 +28,9 @@ const LINKS = [
   "tools",
   "pricing",
   "selfhost",
+  "guides",
 ] as const satisfies readonly PageId[];
+const current = below ? "true" : "page";
 const SOURCE = "https://github.com/levrier-tech/site";
 ---
 
@@ -43,7 +49,7 @@ const SOURCE = "https://github.com/levrier-tech/site";
           <li>
             <a
               href={route(locale, id)}
-              aria-current={id === page ? "page" : undefined}
+              aria-current={id === page ? current : undefined}
             >
               {t.nav[id]}
             </a>
@@ -55,7 +61,7 @@ const SOURCE = "https://github.com/levrier-tech/site";
     <div class="footer__column">
       <p class="label">{t.footer.languages}</p>
       <ul>
-        {alternates(page).map((other) => (
+        {paths.map((other) => (
           <li>
             <a
               href={other.path}

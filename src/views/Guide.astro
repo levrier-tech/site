@@ -1,0 +1,201 @@
+---
+// One guide: a plain reading column, the steps listed beside it, and code
+// that can be copied. Its text is a Markdown file of src/content/guides.
+import { render } from "astro:content";
+import "~/styles/prose.css";
+import { dictionary, fill, route, type Locale } from "~/i18n";
+import type { Guide } from "~/lib/guides";
+
+interface Props {
+  locale: Locale;
+  guide: Guide;
+}
+
+const { locale, guide } = Astro.props;
+const t = dictionary(locale).guides;
+const { Content, headings } = await render(guide);
+const steps = headings.filter((heading) => heading.depth === 2);
+const updated = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(guide.data.updated);
+const SOURCE = "https://github.com/levrier-tech/site/blob/main/";
+---
+
+<article>
+  <header class="page-head">
+    <div class="wrap page-head__inner guide__head">
+      <p class="label guide__crumb">
+        <a href={route(locale, "guides")}>{t.label}</a>
+        <span class="guide__stage">{t.stage[guide.data.stage]}</span>
+      </p>
+      <h1>{guide.data.title}</h1>
+      <p class="lead">{guide.data.description}</p>
+      <p class="note">
+        <time datetime={guide.data.updated.toISOString().slice(0, 10)}>
+          {fill(t.updated, { date: updated })}
+        </time>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap guide__body">
+    <nav class="guide__steps" aria-labelledby="steps-title">
+      <p class="label" id="steps-title">
+        {t.onThisPage}
+      </p>
+      <ol>
+        {steps.map((step) => (
+          <li>
+            <a href={`#${step.slug}`}>{step.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="guide__text">
+      <div class="prose" data-copy={t.copy} data-copied={t.copied}>
+        <Content />
+      </div>
+      <p class="guide__foot note">
+        <a href={route(locale, "guides")}>{t.all}</a>
+        {guide.filePath && (
+          <a href={`${SOURCE}${guide.filePath}`} rel="noopener">
+            {t.edit}
+          </a>
+        )}
+      </p>
+    </div>
+  </div>
+</article>
+
+<script>
+  import "~/scripts/guide";
+</script>
+
+<style>
+  /* A guide is read, not announced: its title is smaller than a page's. */
+  .guide__head {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .guide__head h1 {
+    max-width: 18em;
+    font-size: clamp(2.125rem, 1.5rem + 2.8vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .guide__crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .guide__crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+  }
+
+  .guide__crumb a:hover {
+    color: var(--ink);
+  }
+
+  .guide__stage {
+    color: var(--muted);
+  }
+
+  .guide__stage::before {
+    content: " _/ ";
+    white-space: pre;
+  }
+
+  .guide__body {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--section);
+  }
+
+  .guide__text {
+    min-width: 0;
+  }
+
+  .guide__steps {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.9688rem;
+  }
+
+  .guide__steps ol {
+    counter-reset: step;
+  }
+
+  .guide__steps li {
+    counter-increment: step;
+  }
+
+  .guide__steps a {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    align-items: baseline;
+    min-height: 2.25rem;
+    padding-block: 0.3rem;
+    color: var(--body);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .guide__steps a::before {
+    content: counter(step, decimal-leading-zero);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .guide__steps a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .guide__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2rem;
+    max-width: 44rem;
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .guide__foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  @media (min-width: 62rem) {
+    .guide__body {
+      grid-template-columns: minmax(0, 44rem) minmax(0, 17rem);
+      justify-content: space-between;
+      gap: 4rem;
+    }
+
+    .guide__text {
+      grid-area: 1 / 1;
+    }
+
+    /* The steps stay in sight while the text scrolls. */
+    .guide__steps {
+      position: sticky;
+      top: 6.5rem;
+      grid-area: 1 / 2;
+      align-self: start;
+    }
+  }
+</style>

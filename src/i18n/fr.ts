@@ -37,6 +37,11 @@ export const fr = {
       description:
         "Lévrier est un logiciel libre : vous pouvez l’héberger vous-même, gratuitement.",
     },
+    guides: {
+      title: "Guides",
+      description:
+        "Le côté technique de Lévrier : l’installer sur sa propre machine, étape par étape.",
+    },
     thanks: {
       title: "Merci",
       description: "Votre demande est bien arrivée.",
@@ -50,6 +55,7 @@ export const fr = {
     tools: "Outils",
     pricing: "Tarif",
     selfhost: "Chez vous",
+    guides: "Guides",
     cta: "Me prévenir",
     menu: "Menu",
     skip: "Aller au contenu",
@@ -267,7 +273,28 @@ export const fr = {
       link: "Voir le tarif",
     },
 
-    guide: "Le guide d’installation sera publié avec le lancement.",
+    guide: {
+      text: "Le guide d’installation s’écrit au rythme de l’installeur.",
+      link: "Lire le guide",
+    },
+  },
+
+  /** The technical side of the site. The guides themselves are in src/content/guides. */
+  guides: {
+    label: "Guides",
+    title: "Le côté technique.",
+    lead: "Installer Lévrier sur sa propre machine, étape par étape. Ces pages s’adressent à celles et ceux qui sont à l’aise avec un terminal.",
+    stage: {
+      preview: "En cours d’écriture",
+      stable: "Complet",
+    },
+    updated: "Mis à jour le {date}",
+    read: "Lire le guide",
+    all: "Tous les guides",
+    onThisPage: "Sur cette page",
+    edit: "Corriger cette page sur GitHub",
+    copy: "Copier",
+    copied: "Copié",
   },
 
   waitlist: {
