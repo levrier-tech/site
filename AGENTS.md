@@ -81,6 +81,10 @@ The guides (`/guides/`) are the technical side of the site, for people who are
 comfortable with a terminal. Technical words are welcome there; the rule that
 nothing reads as a fact before it is one applies in full.
 
+- **Write for the reader, not for whoever built it.** A guide says what the
+  reader needs and what they can do. It does not record what was ruled out
+  along the way (a reader never wondered whether they would have to compile
+  anything), nor the project's own order of work.
 - One Markdown file per guide and per language:
   `src/content/guides/fr/install.md` and `en/install.md` are the same guide.
   The file name pairs the translations (a test refuses a guide written in one
