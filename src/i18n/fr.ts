@@ -274,8 +274,8 @@ export const fr = {
     },
 
     guide: {
-      text: "Le guide d’installation s’écrit au rythme de l’installeur.",
-      link: "Lire le guide",
+      text: "L’installation n’est pas encore disponible.",
+      link: "Voir ce qu’il faudra à votre machine",
     },
   },
 
