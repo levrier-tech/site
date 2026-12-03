@@ -35,13 +35,22 @@ interface Props {
    * description, and its address in every language it is written in.
    */
   own?: { title: string; description: string; paths: Alternate[] };
+  /** True for the guides: a side menu and a text need a wider page. */
+  wide?: boolean;
   /** False for the pages a search engine has no use for. */
   index?: boolean;
   /** False where the page already ends on its own form. */
   waitlist?: boolean;
 }
 
-const { locale, page, own, index = true, waitlist = true } = Astro.props;
+const {
+  locale,
+  page,
+  own,
+  wide = false,
+  index = true,
+  waitlist = true,
+} = Astro.props;
 const t = dictionary(locale);
 const meta = own ?? t.pages[page];
 const title = page === "home" ? meta.title : `${meta.title} · ${t.meta.name}`;
@@ -117,7 +126,7 @@ const fallback = pathIn(DEFAULT_LOCALE);
     />
     <script is:inline src="/theme.js"></script>
   </head>
-  <body>
+  <body class:list={{ wide }}>
     <a class="skip" href="#content">
       {t.nav.skip}
     </a>
