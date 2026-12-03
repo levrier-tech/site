@@ -1,0 +1,84 @@
+---
+// The side menu of the guides: every guide, under its section. It stands
+// beside the text on a wide screen and after it on a narrow one.
+import "~/styles/guides.css";
+import { dictionary, route, type Locale } from "~/i18n";
+import { guidePath, sectionsIn, type Guide } from "~/lib/guides";
+
+interface Props {
+  locale: Locale;
+  /** The guide being read; none on the list of guides. */
+  current?: Guide;
+}
+
+const { locale, current } = Astro.props;
+const t = dictionary(locale).guides;
+const sections = await sectionsIn(locale);
+---
+
+<nav class="docs__nav guides-nav" aria-label={t.all}>
+  <a
+    class="guides-nav__home"
+    href={route(locale, "guides")}
+    aria-current={current ? undefined : "page"}
+  >
+    {t.all}
+  </a>
+  {sections.map((section) => (
+    <div class="guides-nav__section">
+      <p class="label">{t.sections[section.id]}</p>
+      <ul>
+        {section.guides.map((guide) => (
+          <li>
+            <a
+              href={guidePath(guide)}
+              aria-current={guide.id === current?.id ? "page" : undefined}
+            >
+              {guide.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .guides-nav {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    font-size: 0.9688rem;
+  }
+
+  .guides-nav__section {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .guides-nav .label {
+    color: var(--muted);
+  }
+
+  .guides-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.875rem;
+    border-left: 2px solid var(--line);
+    color: var(--body);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .guides-nav a:hover {
+    border-left-color: var(--frame);
+    color: var(--ink);
+  }
+
+  .guides-nav a[aria-current] {
+    border-left-color: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

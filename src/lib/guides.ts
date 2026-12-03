@@ -4,6 +4,7 @@
 // file name pairs the translations of a guide, and each page says in its own
 // language how its address ends.
 import { getCollection, type CollectionEntry } from "astro:content";
+import { GUIDE_SECTIONS, type GuideSection } from "~/data/guides";
 import { LOCALES, ROUTES, type Alternate, type Locale } from "~/i18n";
 
 export type Guide = CollectionEntry<"guides">;
@@ -30,6 +31,17 @@ export async function guidesIn(locale: Locale): Promise<Guide[]> {
     (guide) => localeOf(guide) === locale,
   );
   return guides.toSorted((a, b) => a.data.order - b.data.order);
+}
+
+/** The sections that have a guide in one language, each with its guides. */
+export async function sectionsIn(
+  locale: Locale,
+): Promise<{ id: GuideSection; guides: Guide[] }[]> {
+  const guides = await guidesIn(locale);
+  return GUIDE_SECTIONS.map((id) => ({
+    id,
+    guides: guides.filter((guide) => guide.data.section === id),
+  })).filter((section) => section.guides.length > 0);
 }
 
 /** The same guide in every language it is written in. */
