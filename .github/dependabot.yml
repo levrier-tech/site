@@ -13,6 +13,15 @@ updates:
       npm:
         patterns:
           - "*"
+    ignore:
+      # `astro check` does not support TypeScript 7 yet: it stops with an
+      # error. Remove once it does.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node.js the site is built with (see `engines`
+      # in package.json), not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
