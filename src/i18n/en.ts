@@ -40,6 +40,11 @@ export const en: Dictionary = {
       description:
         "The technical guides of Lévrier, for people who are comfortable with a terminal.",
     },
+    identities: {
+      title: "Your identities, seen together",
+      description:
+        "Lévrier sees together the brig·id identities you choose to show it. What it does with them, and what it does not.",
+    },
     thanks: {
       title: "Thank you",
       description: "Your request has arrived.",
@@ -54,6 +59,7 @@ export const en: Dictionary = {
     pricing: "Pricing",
     selfhost: "At home",
     guides: "Guides",
+    identities: "Your identities",
     cta: "Notify me",
     menu: "Menu",
     skip: "Skip to content",
@@ -325,6 +331,65 @@ export const en: Dictionary = {
     title: "Thank you, noted.",
     text: "We will write to you on launch day.",
     back: "Back to the home page",
+  },
+
+  identities: {
+    label: "Your identities",
+    title: "Your identities, seen together.",
+    lead: "Lévrier sees together the brig·id identities you choose to show it. Here is what it does with them, and what it does not.",
+    status: "Lévrier is not open yet: this page describes how it is built.",
+    sections: [
+      {
+        title: "What Lévrier receives",
+        before: [
+          "When you sign in, your brig·id server asks which identities to show to Lévrier. You tick the ones you want; one is enough.",
+          "For each identity you tick, Lévrier receives:",
+        ],
+        items: [
+          "its name, icon and colour, as you chose them;",
+          "an identifier used at Lévrier only: no other service receives the same one.",
+        ],
+        after: [
+          "It also receives an identifier for the set, used at Lévrier only as well.",
+          "Lévrier asks for nothing else: not your name, not your e-mail address. Of the identities you did not tick it receives nothing, not even that they exist.",
+        ],
+      },
+      {
+        title: "What it does with them",
+        before: [
+          "Lévrier uses them to show you your identities once you are signed in. Its tools will use them to keep your data identity by identity: what you do with one will not mix with what you do with another.",
+          "It keeps this information as it was the last time you signed in.",
+        ],
+        items: [],
+        after: [],
+      },
+      {
+        title: "What it does not do",
+        before: [
+          "Lévrier knows that the identities you ticked belong to one person: that is what you accept by ticking them. It shows this to no one else.",
+        ],
+        items: [
+          "Nothing Lévrier shows to anyone but you links two of your identities.",
+          "It passes this information to no other service.",
+          "It does not try to learn your other identities.",
+        ],
+        after: [],
+      },
+      {
+        title: "Changing your mind",
+        before: [
+          "You choose the identities to show on your brig·id server, when you sign in or from your account. An identity you remove is forgotten by Lévrier the next time you sign in.",
+        ],
+        items: [],
+        after: [],
+      },
+    ],
+    contact: {
+      title: "A question, or erasing everything",
+      before: "Write to",
+      after:
+        "for a question about this page, or to have everything Lévrier keeps about you erased.",
+    },
   },
 
   footer: {
