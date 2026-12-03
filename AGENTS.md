@@ -17,8 +17,8 @@ Lévrier is in words anyone understands, collect the e-mail addresses of people
 who want to be told when it opens, and let them vote on the tools to build next.
 
 It must stay **beautiful, clean and clear**, with little on each page. Details
-(how to connect an app, what is encrypted, how to install it) belong to a
-future guides section, not to these pages.
+(how to connect an app, what is encrypted, how to install it) belong to the
+guides, not to these pages: see _Guides_ below.
 
 **Nothing may read as a fact when it is not one yet.** Do not add a date, a
 hosting location, a payment term, an installation command or a link to a
@@ -41,22 +41,24 @@ cannot be confirmed is left out, never replaced by a placeholder.
 
 ### Layout
 
-| Path                        | Content                                                                       |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| `src/i18n/routes.ts`        | The address of every page in every language                                   |
-| `src/i18n/fr.ts`, `en.ts`   | Every sentence of the site; `en.ts` follows `fr.ts` key for key               |
-| `src/data/tools.ts`         | The two tools that open with the service, and the 50 ideas put to the vote    |
-| `src/data/logo.ts`          | The mark, as two paths                                                        |
-| `src/pages/[...path].astro` | One route per entry of `routes.ts`; each renders a view                       |
-| `src/views/`                | The content of each page: home, how it works, tools, pricing, self-hosting    |
-| `src/components/`           | Header, footer, waiting-list band, the circles drawing (`Orbit`), icons, logo |
-| `src/styles/tokens.css`     | The light theme, the dark theme and the night-blue band                       |
-| `src/scripts/`              | Theme switch, menu, forms (`site.ts`), the vote (`votes.ts`)                  |
-| `public/theme.js`           | Applies the chosen theme before the page is drawn                             |
-| `worker/`                   | Security headers, `www` redirect, `/api/waitlist`, `/api/votes`               |
-| `migrations/`               | The schema of the D1 database                                                 |
-| `scripts/check-dist.mjs`    | Fails the build if a page needs an inline script or style                     |
-| `scripts/og/og.html`        | Source of `public/og.png`                                                     |
+| Path                        | Content                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `src/i18n/routes.ts`        | The address of every page in every language                                     |
+| `src/i18n/fr.ts`, `en.ts`   | Every sentence of the site; `en.ts` follows `fr.ts` key for key                 |
+| `src/data/tools.ts`         | The two tools that open with the service, and the 50 ideas put to the vote      |
+| `src/data/logo.ts`          | The mark, as two paths                                                          |
+| `src/pages/[...path].astro` | One route per entry of `routes.ts` and per guide; each renders a view           |
+| `src/views/`                | The content of each page: home, how it works, tools, pricing, self-hosting      |
+| `src/content/guides/`       | The guides, in Markdown: one file per guide and per language                    |
+| `src/lib/markdown.ts`       | What the Markdown of a guide gets on top: French spaces, framed code blocks     |
+| `src/components/`           | Header, footer, waiting-list band, the circles drawing (`Orbit`), icons, logo   |
+| `src/styles/tokens.css`     | The light theme, the dark theme and the night-blue band                         |
+| `src/scripts/`              | Theme switch, menu, forms (`site.ts`), the vote (`votes.ts`), copy (`guide.ts`) |
+| `public/theme.js`           | Applies the chosen theme before the page is drawn                               |
+| `worker/`                   | Security headers, `www` redirect, `/api/waitlist`, `/api/votes`                 |
+| `migrations/`               | The schema of the D1 database                                                   |
+| `scripts/check-dist.mjs`    | Fails the build if a page needs an inline script or style                       |
+| `scripts/og/og.html`        | Source of `public/og.png`                                                       |
 
 ### Content
 
@@ -72,6 +74,30 @@ cannot be confirmed is left out, never replaced by a placeholder.
   `ROUTES` (`src/i18n/routes.ts`), write its dictionary, register it in
   `src/i18n/index.ts`, and translate `src/data/tools.ts`. The type checker
   lists what is missing.
+
+### Guides
+
+The guides (`/guides/`) are the technical side of the site, for people who are
+comfortable with a terminal. Technical words are welcome there; the rule that
+nothing reads as a fact before it is one applies in full.
+
+- One Markdown file per guide and per language:
+  `src/content/guides/fr/install.md` and `en/install.md` are the same guide.
+  The file name pairs the translations (a test refuses a guide written in one
+  language only); `address` in the front matter is how the page's address ends,
+  in its own language.
+- **A guide documents what exists.** Every command in it has been run as
+  written, on a blank machine, before it is published; the guide says on which
+  systems and when. What is planned is labelled as planned, in its own section.
+- `stage: preview` while a guide does not go all the way yet, and its first
+  paragraph says where it stops. `updated` is the day it was last checked
+  against what it describes, not the day of a typo fix.
+- Code blocks name their language: `sh` for what the reader types (one command
+  per line, no prompt, so that it can be copied), `text` for what the reader
+  sees. Code is not coloured: the highlighter writes style attributes, which
+  the security headers refuse.
+- Rendered Markdown is cached in `.astro/`: after changing
+  `src/lib/markdown.ts`, delete that folder before building.
 
 ### Design
 
