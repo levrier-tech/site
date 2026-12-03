@@ -14,7 +14,14 @@ export const LOCALES: readonly Locale[] = ["fr", "en"];
 export const DEFAULT_LOCALE: Locale = "fr";
 
 export type PageId =
-  "home" | "how" | "tools" | "pricing" | "selfhost" | "guides" | "thanks";
+  | "home"
+  | "how"
+  | "tools"
+  | "pricing"
+  | "selfhost"
+  | "guides"
+  | "identities"
+  | "thanks";
 
 export const PAGE_IDS: readonly PageId[] = [
   "home",
@@ -23,6 +30,7 @@ export const PAGE_IDS: readonly PageId[] = [
   "pricing",
   "selfhost",
   "guides",
+  "identities",
   "thanks",
 ];
 
@@ -35,6 +43,8 @@ export const ROUTES: Record<Locale, Record<PageId, string>> = {
     selfhost: "/auto-hebergement/",
     // Each guide lives under this address: see src/lib/guides.ts.
     guides: "/guides/",
+    // Linked from the list of services brig·id servers may follow: keep it.
+    identities: "/identites/",
     thanks: "/merci/",
   },
   en: {
@@ -44,6 +54,7 @@ export const ROUTES: Record<Locale, Record<PageId, string>> = {
     pricing: "/en/pricing/",
     selfhost: "/en/self-hosting/",
     guides: "/en/guides/",
+    identities: "/en/identities/",
     thanks: "/en/thanks/",
   },
 };

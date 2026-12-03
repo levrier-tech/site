@@ -42,6 +42,11 @@ export const fr = {
       description:
         "Les guides techniques de Lévrier, pour celles et ceux qui sont à l’aise avec un terminal.",
     },
+    identities: {
+      title: "Vos identités, vues ensemble",
+      description:
+        "Lévrier voit ensemble les identités brig·id que vous choisissez de lui montrer. Ce qu’il en fait, et ce qu’il ne fait pas.",
+    },
     thanks: {
       title: "Merci",
       description: "Votre demande est bien arrivée.",
@@ -56,6 +61,7 @@ export const fr = {
     pricing: "Tarif",
     selfhost: "Chez vous",
     guides: "Guides",
+    identities: "Vos identités",
     cta: "Me prévenir",
     menu: "Menu",
     skip: "Aller au contenu",
@@ -332,6 +338,66 @@ export const fr = {
     title: "Merci, c’est noté.",
     text: "On vous écrit le jour du lancement.",
     back: "Revenir à l’accueil",
+  },
+
+  identities: {
+    label: "Vos identités",
+    title: "Vos identités, vues ensemble.",
+    lead: "Lévrier voit ensemble les identités brig·id que vous choisissez de lui montrer. Voici ce qu’il en fait, et ce qu’il ne fait pas.",
+    status:
+      "Lévrier n’est pas encore ouvert : cette page décrit comment il est construit.",
+    sections: [
+      {
+        title: "Ce que Lévrier reçoit",
+        before: [
+          "Quand vous vous connectez, votre serveur brig·id vous demande quelles identités montrer à Lévrier. Vous cochez celles que vous voulez ; une seule suffit.",
+          "Pour chaque identité cochée, Lévrier reçoit :",
+        ],
+        items: [
+          "son nom, son icône et sa couleur, tels que vous les avez choisis ;",
+          "un identifiant qui ne sert que chez Lévrier : aucun autre service ne reçoit le même.",
+        ],
+        after: [
+          "Il reçoit aussi un identifiant pour l’ensemble, propre à Lévrier lui aussi.",
+          "Lévrier ne demande rien d’autre : ni votre nom, ni votre adresse e-mail. Des identités que vous n’avez pas cochées, il ne reçoit rien, pas même leur existence.",
+        ],
+      },
+      {
+        title: "Ce qu’il en fait",
+        before: [
+          "Lévrier s’en sert pour vous montrer vos identités une fois connecté. Ses outils s’en serviront pour ranger vos données identité par identité : ce que vous faites avec l’une ne se mêlera pas à ce que vous faites avec une autre.",
+          "Il garde ces informations telles qu’elles étaient à votre dernière connexion.",
+        ],
+        items: [],
+        after: [],
+      },
+      {
+        title: "Ce qu’il ne fait pas",
+        before: [
+          "Lévrier sait que les identités cochées sont celles d’une même personne : c’est ce que vous acceptez en les cochant. Il ne le montre à personne d’autre.",
+        ],
+        items: [
+          "Rien de ce que Lévrier affiche à d’autres que vous ne relie deux de vos identités.",
+          "Il ne transmet ces informations à aucun autre service.",
+          "Il ne cherche pas à connaître vos autres identités.",
+        ],
+        after: [],
+      },
+      {
+        title: "Changer d’avis",
+        before: [
+          "Vous choisissez les identités à montrer sur votre serveur brig·id, au moment de vous connecter ou depuis votre compte. Une identité que vous retirez est oubliée par Lévrier à votre connexion suivante.",
+        ],
+        items: [],
+        after: [],
+      },
+    ],
+    contact: {
+      title: "Une question, ou tout effacer",
+      before: "Écrivez à",
+      after:
+        "pour une question sur cette page, ou pour faire effacer tout ce que Lévrier garde sur vous.",
+    },
   },
 
   footer: {

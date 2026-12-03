@@ -1,0 +1,59 @@
+---
+// What Lévrier does with the identities a person shows it together. brig·id
+// servers may follow a list of the services allowed to see several
+// identities at once; a service is on it only if a public page says this,
+// and Lévrier's entry points here. Changing what this page promises changes
+// what Lévrier must do.
+import "~/styles/prose.css";
+import { CONTACT } from "~/data/contact";
+import { dictionary, type Locale } from "~/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale).identities;
+---
+
+<section class="page-head paper">
+  <div class="wrap page-head__inner">
+    <p class="label">{t.label}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <blockquote>
+        <p>{t.status}</p>
+      </blockquote>
+      {t.sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          {section.before.map((text) => (
+            <p>{text}</p>
+          ))}
+          {section.items.length > 0 && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {section.after.map((text) => (
+            <p>{text}</p>
+          ))}
+        </>
+      ))}
+      <h2>{t.contact.title}</h2>
+      <p>
+        {t.contact.before}
+        <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+        {t.contact.after}
+      </p>
+    </div>
+  </div>
+</section>
