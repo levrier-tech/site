@@ -86,9 +86,18 @@ nothing reads as a fact before it is one applies in full.
   The file name pairs the translations (a test refuses a guide written in one
   language only); `address` in the front matter is how the page's address ends,
   in its own language.
+- `section` in the front matter says where the side menu lists the guide. The
+  sections are in `src/data/guides.ts`, their names in the dictionaries
+  (`guides.sections`); a section shows up once a guide belongs to it.
 - **A guide documents what exists.** Every command in it has been run as
   written, on a blank machine, before it is published; the guide says on which
   systems and when. What is planned is labelled as planned, in its own section.
+- **Requirements are stated, not scripted.** Say what the hardware must have,
+  what the machine must support and which software must be installed, each
+  with a link to its official page. No package-manager command: how to install
+  something is the reader's choice, and differs on every system.
+- Nothing is compiled on the reader's machine: a guide never asks for a build
+  toolchain.
 - `stage: preview` while a guide does not go all the way yet, and its first
   paragraph says where it stops. `updated` is the day it was last checked
   against what it describes, not the day of a typo fix.
