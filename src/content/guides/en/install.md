@@ -1,6 +1,6 @@
 ---
 title: Install Lévrier at home
-description: What a machine needs to host Lévrier. The installation itself does not exist yet, and this guide grows as it does.
+description: What a machine needs to host Lévrier. The installation itself will come later.
 address: install
 section: selfhost
 order: 1
@@ -8,7 +8,7 @@ stage: preview
 updated: 2026-12-03
 ---
 
-> **Where this guide stands.** Lévrier’s installer is called `starting-box` and it is being built: it does not install anything yet, and there is no release of it to download. So this guide only says what your machine will need. The steps of the installation will be added one by one, as they come to exist.
+> **The installation is not available yet.** This page says what your machine will need. The steps of the installation will be added as soon as they exist.
 
 ## The hardware, at least
 
@@ -18,7 +18,7 @@ A machine that can stay on: a mini PC, an old laptop, a server.
 - **Memory**: 2 GB.
 - **Disk**: 10 GB free where the data will live. It can be a dedicated disk or partition.
 
-These are floors, not recommendations: those of [k3s](https://docs.k3s.io/installation/requirements), the small Kubernetes the installation will rest on. Lévrier’s services will need room on top of that.
+These are the minimums of [k3s](https://docs.k3s.io/installation/requirements), the small Kubernetes that will run Lévrier. Lévrier’s services will need room on top of that.
 
 ## What the machine must support
 
@@ -28,23 +28,18 @@ These are floors, not recommendations: those of [k3s](https://docs.k3s.io/instal
 
 ## The software to install
 
-The installer installs no package on your system: it checks that these commands are there, says what is missing, and stops. How you install them stays your choice.
+Three commands must be present on the machine:
 
 - [`curl`](https://curl.se/download.html);
 - `sha256sum`, which comes with [GNU coreutils](https://www.gnu.org/software/coreutils/);
 - `systemctl`, which comes with [systemd](https://systemd.io/).
 
-The aim is to ask nothing else of your system: no Kubernetes, no Docker, no database to install yourself. k3s is a single file, which the installer will put in place, and everything else will run inside it.
+Nothing else: Kubernetes, Lévrier’s services and their data will be put in place by the installation.
+
+Before it touches anything, the installation will check every point of this page and tell you what is missing.
 
 ## What comes next
 
-The installation itself does not exist yet. Here is what is planned, in order; nothing in this list is done:
+What is planned: an installation in a single command, given on this page. It will ask where to keep the data, and can be run again safely.
 
-1. an installer to download, with nothing to compile on your machine;
-2. the installation of a first machine, Lévrier’s own, with every step written in the installer;
-3. the whole installation replayed on a blank machine, automatically, at every change;
-4. only then: the interactive mode, which asks only what is still unanswered, and a single command to run from this page.
-
-The [full plan](https://github.com/levrier-tech/starting-box/blob/main/docs/design.md) is in the installer’s repository.
-
-A question, something missing from this page? [Open an issue](https://github.com/levrier-tech/starting-box/issues).
+The [installer’s repository](https://github.com/levrier-tech/starting-box) shows where the work stands. A question, something missing from this page? [Open an issue](https://github.com/levrier-tech/starting-box/issues).

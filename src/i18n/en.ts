@@ -270,8 +270,8 @@ export const en: Dictionary = {
     },
 
     guide: {
-      text: "The installation guide is written as the installer grows.",
-      link: "Read the guide",
+      text: "The installation is not available yet.",
+      link: "See what your machine will need",
     },
   },
 
