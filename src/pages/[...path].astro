@@ -69,6 +69,13 @@ const own = guide && {
 };
 ---
 
-<Base locale={locale} page={page} own={own} index={!answer} waitlist={!answer}>
+<Base
+  locale={locale}
+  page={page}
+  own={own}
+  wide={page === "guides"}
+  index={!answer}
+  waitlist={!answer}
+>
   {guide ? <Guide locale={locale} guide={guide} /> : <View locale={locale} />}
 </Base>

@@ -3,6 +3,12 @@
  * list of guides and each guide share it.
  */
 
+/* The guides use the width of the screen: the whole page follows, header
+   and footer included, so that everything stays aligned. */
+.wide {
+  --page: 88rem;
+}
+
 .docs {
   display: grid;
   gap: 2.5rem;
@@ -24,8 +30,8 @@
 
 @media (min-width: 62rem) {
   .docs {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 3.5rem;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 5rem);
     align-items: start;
   }
 

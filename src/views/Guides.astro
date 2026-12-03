@@ -71,8 +71,8 @@ const sections = await sectionsIn(locale);
 
   .guide-list__guides {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
     gap: 1.25rem;
-    max-width: 44rem;
   }
 
   .guide-list__title {
