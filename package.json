@@ -24,18 +24,18 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.4",
-    "@cloudflare/workers-types": "^5.20261110.1",
-    "@fontsource-variable/space-grotesk": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0",
-    "@fontsource/ibm-plex-sans": "^5.2.0",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@types/node": "^24.19.4",
     "astro": "^7.4.10",
     "oxlint": "^1.93.0",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "satteri": "^0.11.7",
     "typescript": "^6.0.3",
     "vitest": "^5.1.0",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.171.0"
   }
 }
