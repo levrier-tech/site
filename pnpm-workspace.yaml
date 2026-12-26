@@ -10,3 +10,8 @@ overrides:
   # service (GHSA-37g9-w4hg-h9qr). Only used on a developer's machine; remove
   # once wrangler depends on ws >= 8.23.0 itself.
   ws: ">=8.23.0"
+  # astro's SVG optimizer (svgo, through css-select) pins a domutils with two
+  # known denials of service (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr). Only
+  # used at build time; remove once css-select depends on domutils >= 4.1.0
+  # itself.
+  domutils: ">=4.1.0"
